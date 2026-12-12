@@ -322,9 +322,9 @@ Port 443 is used by default.
 
 ### Option: `services`
 
-This option allows you to advertise other local services running on this device
-as Tailscale Services. Each service needs a name, a local target address,
-furthermore a protocol, and a port to expose it on.
+This option allows you to advertise services running on this device or on other
+devices on your network as Tailscale Services. Each service needs a name, a
+target address, a protocol, and a port to expose it on.
 
 This option is disabled by default.
 
@@ -337,10 +337,12 @@ name.
 
 - The service `name` must include the `svc:` prefix.
 
-- The `target` must be a local address reachable from this app. Use `http://`,
+- The `target` must be reachable from this app and include a port. The host can
+  be an IPv4 address, a bracketed IPv6 address or a DNS hostname. Use `http://`,
   `https://` or `https+insecure://` targets for HTTP/HTTPS protocols, and
   `tcp://` targets for TCP and tls-terminated-tcp protocols, for example
-  `http://127.0.0.1:13378`.
+  `http://127.0.0.1:13378`, `http://192.168.1.100:8080` or
+  `http://[fd00::1]:8080`.
 
 - Supported protocols by which the target will be presented:
 
@@ -539,11 +541,9 @@ More information: [What is 100.100.100.100][tailscale_info_quad100],
    additional and queried before the DNS servers specified in Network settings
    above. This configuration is persistent, you have to execute it only once._
 
-   **Note:** _In case of an IPv6-only tailnet, Home Assistant's internal DNS
-   server can't access the IPv6 address of MagicDNS, because it is IPv4-only. In
-   this case install an IPv4 accessible DNS proxy app that can forward DNS
-   queries to MagicDNS's IPv6 address, and configure it's IPv4 address for Home
-   Assistant's internal DNS server._
+   **Note:** _In case of an IPv6-only tailnet, the app provides a DNS proxy on
+   100.100.100.100 for the IPv6-only MagicDNS, to make it accessible for
+   IPv4-only DNSs, like Home Assistant's internal DNS._
 
 **Note:** The only difference compared to the general Tailscale experience, is
 that you always have to use the fully qualified domain name instead of only the

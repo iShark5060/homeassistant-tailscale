@@ -2,8 +2,7 @@
 # shellcheck shell=bash
 # ==============================================================================
 # Home Assistant Community App: Tailscale
-# Mark that all other S6 services has already started
-# Required by finish script failure handling (halt or exit)
+# Runs a log formatter awk
 # ==============================================================================
 
-touch /run/s6_has_started
+exec awk '{sub(/^[0-9]{4}\/[0-9]{2}\/[0-9]{2} [0-9:]+ /, ""); print; fflush()}'
